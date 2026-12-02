@@ -1,4 +1,4 @@
-FROM ubuntu:26.04 AS build
+FROM ubuntu:26.04@sha256:2431ef40ba297198424288808116592542a461063c4abe97e2bbe048582b8d49 AS build
 
 ARG BAZELISK_VERSION=1.30.0
 ARG DEBIAN_FRONTEND=noninteractive
@@ -22,7 +22,7 @@ RUN mkdir -p /opt/warp/lib && \
     ldd /usr/local/bin/warp | awk '/=> \// {print $3}' | xargs -r -I '{}' cp -L '{}' /opt/warp/lib/ && \
     ! ldd /usr/local/bin/warp | grep -q "not found"
 
-FROM ubuntu:26.04
+FROM ubuntu:26.04@sha256:2431ef40ba297198424288808116592542a461063c4abe97e2bbe048582b8d49
 
 ARG DEBIAN_FRONTEND=noninteractive
 
