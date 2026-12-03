@@ -1,24 +1,22 @@
-# test.yml
-
 name: test
 
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize]
   push:
     branches: [main]
 
-permissions:
-  contents: read
-
 jobs:
   build:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: pre-commit/action@v3.0.1
-      - uses: mamba-org/setup-micromamba@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd # v3.0.1
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
         with:
           environment-name: gcc
           create-args: >-
@@ -30,3 +28,4 @@ jobs:
           bazel build //...
           bazel test //tests/... --test_output=errors
         shell: micromamba-shell {0}
+      - run: docker build --check .
